@@ -7829,8 +7829,8 @@ a.anchor-link {
 <p><strong>Project question:</strong> Can the expression of the 151 Reprogramming Energy Metabolism hallmark genes tell early-stage (Stage I–II) from late-stage (Stage III–IV) KIRC tumors?</p>
 <p>We answer this with three machine learning tasks:</p>
 <ul>
-<li><strong>Task 1 (unsupervised):</strong> Use PCA, hierarchical clustering, and k-means clustering to see whether early and late tumors separate on their own. <em>Measures:</em> % variance explained by each principal component (PC), the genes with the largest PC loadings, and the fraction of late-stage tumors in each cluster (number of clusters chosen with a dendrogram, an elbow plot, and silhouette scores).</li>
-<li><strong>Task 2 (supervised):</strong> Train a logistic regression classifier to predict early vs. late stage, using an 80/20 train/validation split of the training data. <em>Measures:</em> accuracy, precision, recall, and F1 score.</li>
+<li><strong>Task 1 (unsupervised):</strong> Use PCA, hierarchical clustering, and k-means clustering to see whether early and late tumors separate on their own. This measures % variance explained by each principal component (PC), the genes with the largest PC loadings, and the fraction of late-stage tumors in each cluster (number of clusters chosen with a dendrogram, an elbow plot, and silhouette scores).</li>
+<li><strong>Task 2 (supervised):</strong> Train a logistic regression classifier to predict early vs. late stage, using an 80/20 train/validation split of the training data. This measures accuracy, precision, recall, and F1 score.</li>
 <li><strong>Task 3 (evaluation):</strong> Tune the regularization strength C with 5-fold cross-validation, check for overfitting or underfitting, and test the final model on new patients it has never seen.</li>
 </ul>
 </div>
@@ -7874,7 +7874,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -7906,7 +7906,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1">#%%  2. Filter genes based on hallmark and samples based on metadata</span>
@@ -7951,7 +7951,7 @@ Name: count, dtype: int64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1">#%% 3. Plot the top 10 most highly expressed genes across samples</span>
@@ -7996,7 +7996,7 @@ Name: count, dtype: int64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1">#%% 4. Perform PCA</span>
@@ -8045,7 +8045,7 @@ Name: count, dtype: int64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1">#%% 5. Make scatterplot of PCA results, colored by metadata category</span>
@@ -8092,7 +8092,7 @@ Name: count, dtype: int64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1">#%% 6. Plot the top 5 positive and top 5 negative PC1 loadings</span>
@@ -8148,7 +8148,7 @@ Name: count, dtype: int64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1">#%% 6. Perform hierarchical clustering (euclidean distance, ward linkage)</span>
@@ -8216,7 +8216,7 @@ Name: count, dtype: int64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1">#%% 7. Perform K-means clustering: elbow and silhouette plots to choose K</span>
@@ -8279,7 +8279,7 @@ Name: count, dtype: int64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Final k-means model. During fitting, the centroids are updated repeatedly: samples are assigned to the nearest centroid,</span>
@@ -8322,7 +8322,7 @@ Name: count, dtype: int64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1">#%% Additonal exploration: plot fraction of cancer types in each cluster </span>
@@ -8428,7 +8428,7 @@ Name: count, dtype: int64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="AI-Usage-Statement:">AI Usage Statement:<a class="anchor-link" href="#AI-Usage-Statement:">¶</a></h2><p>Provide a short description on how AI was used (if it was used) to generate or modify specific parts of the project.</p>
+<h2 id="AI-Usage-Statement:">AI Usage Statement:<a class="anchor-link" href="#AI-Usage-Statement:">¶</a></h2><p>Claude was used for help in troubleshooting. It was also used in help to understand the code and find sources/informations on the hallmarks for kidney cancer, "KIRC".</p>
 </div>
 </div>
 </div>
@@ -8440,6 +8440,7 @@ Name: count, dtype: int64
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="GitHub-Repository-Link:">GitHub Repository Link:<a class="anchor-link" href="#GitHub-Repository-Link:">¶</a></h2><p>Provide a working link of your team’s public GitHub repository that includes files generated from your project, such as python scripts or Jupyter notebook files.</p>
+<p><a href="https://github.com/IliyaSomov-code/Module-4">https://github.com/IliyaSomov-code/Module-4</a></p>
 </div>
 </div>
 </div>
